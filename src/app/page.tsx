@@ -4,6 +4,7 @@ import Navbar from "./components/navbar/Navbar";
 import GeneralInsurance from "./components/ourPartners/GeneralInsurance";
 import HealthInsurance from "./components/ourPartners/HealthInsurance";
 import LifeInsurance from "./components/ourPartners/LifeInsurance";
+import OurCorporatePartners from "./components/ourPartners/OurCorporatePartners";
 import Services from "./components/services/Services";
 import Stats from "./components/stats/Stats";
 import WhyChooseUs from "./components/whyChooseUs/WhyChooseUs";
@@ -21,6 +22,7 @@ const Home = () => {
         <LifeInsurance />
         <HealthInsurance />
         <GeneralInsurance />
+        <OurCorporatePartners />
         {/* <Contact /> */}
       </main>
       <Footer />
