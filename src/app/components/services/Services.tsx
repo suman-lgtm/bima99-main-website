@@ -75,15 +75,15 @@ const Services = () => {
                    hover:-translate-y-2 hover:shadow-lg flex flex-col items-center"
               >
                 {/* Icon */}
-                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-lg bg-orange-200 flex items-center justify-center mb-4 sm:mb-6">
-                  <Icon className="w-5 h-5 sm:w-8 sm:h-8 text-orange-600" />
+                <div className="w-16 h-16 sm:w-14 sm:h-14 rounded-lg bg-orange-200 flex items-center justify-center mb-4 sm:mb-6">
+                  <Icon className="w-10 h-10 sm:w-8 sm:h-8 text-orange-600" />
                 </div>
 
                 {/* Title & Description */}
-                <h3 className="text-lg sm:text-xl font-semibold mb-2 text-gray-900 text-center">
+                <h3 className="text-2xl sm:text-xl font-semibold mb-2 text-gray-900 text-center">
                   {service.title}
                 </h3>
-                <p className="text-gray-600 mb-4 text-sm sm:text-base text-center">
+                <p className="text-gray-600 mb-4 text-lg sm:text-base text-center">
                   {service.description}
                 </p>
 
@@ -92,7 +92,7 @@ const Services = () => {
                   {service.features.map((feature, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start text-gray-700 text-sm sm:text-base"
+                      className="flex items-start text-gray-700 text-lg sm:text-base"
                     >
                       <span className="text-orange-400 mr-2 mt-1">•</span>
                       <span>{feature}</span>

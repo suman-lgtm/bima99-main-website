@@ -37,7 +37,7 @@ const OurCorporatePartners = () => {
     const tl = gsap.timeline({ repeat: -1 });
     tl.to(container, {
       x: -totalWidth,
-      duration: 25, // adjust scroll speed
+      duration: 10, // adjust scroll speed
       ease: "linear",
     });
     tlRef.current = tl;

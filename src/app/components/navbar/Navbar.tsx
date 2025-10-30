@@ -5,6 +5,7 @@ import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import gsap from "gsap";
 import icon from "../../../../public/bima99-logo.jpg";
+import Link from "next/link";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -58,10 +59,7 @@ const Navbar = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <div
-            className="flex items-center space-x-2 cursor-pointer"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          >
+          <Link href="/" className="flex items-center space-x-2 cursor-pointer">
             <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
               <Image
                 src={icon}
@@ -72,35 +70,44 @@ const Navbar = () => {
                 unoptimized
               />
             </div>
-            <span className="text-2xl font-bold text-primary">Bima99.in</span>
-          </div>
+            <span className="group text-2xl font-bold bg-gradient-to-r from-orange-600 via-orange-500 to-red-500 bg-clip-text text-transparent transition-all duration-500 hover:from-red-500 hover:via-orange-400 hover:to-orange-400">
+              Bima99.in
+            </span>
+          </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            <button
-              onClick={() => scrollToSection("services")}
+            <Link
+              href="/"
               className="text-foreground hover:text-primary transition-colors font-medium cursor-pointer"
             >
-              Services
-            </button>
-            <button
-              onClick={() => scrollToSection("quote-calculator")}
-              className="text-foreground hover:text-primary transition-colors font-medium cursor-pointer"
+              Home
+            </Link>
+            <Link
+              href="/about"
+              className="text-foreground hover:text-primary transition-colors font-medium"
             >
-              Get Quote
-            </button>
-            <button
-              onClick={() => scrollToSection("contact")}
+              About
+            </Link>
+            <Link
+              href="/contact"
               className="text-foreground hover:text-primary transition-colors font-medium cursor-pointer"
             >
               Contact
-            </button>
-            <button
-              onClick={() => scrollToSection("quote-calculator")}
-              className="px-4 py-2 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 transition-colors cursor-pointer"
+            </Link>
+            <Link
+              href="/free-quote-form"
+              className="text-foreground hover:text-primary transition-colors font-medium"
             >
               Free Quote
-            </button>
+            </Link>
+            <Link
+              href="/attendance"
+              className="text-foreground hover:text-primary transition-colors font-medium"
+              target="_blank"
+            >
+              Attendance
+            </Link>
           </div>
 
           {/* Mobile menu button */}
@@ -120,24 +127,46 @@ const Navbar = () => {
         className="md:hidden fixed top-16 right-0 w-64 h-screen bg-white/95 backdrop-blur-md shadow-2xl z-50  overflow-hidden border-l border-gray-200"
       >
         <div className="px-6 py-8 flex flex-col space-y-4">
-          <button
-            onClick={() => scrollToSection("services")}
-            className="w-full text-left px-4 py-3 text-gray-800 font-medium rounded-lg hover:bg-orange-50 transition-all"
-          >
-            Services
-          </button>
+          <Link href="/" legacyBehavior>
+            <a
+              onClick={() => setIsOpen(false)}
+              className="w-full text-left px-4 py-3 text-gray-800 font-medium rounded-lg hover:bg-orange-50 transition-all"
+            >
+              Home
+            </a>
+          </Link>
+
+          <Link href="/about" legacyBehavior>
+            <a
+              onClick={() => setIsOpen(false)}
+              className="w-full text-left px-4 py-3 text-gray-800 font-medium rounded-lg hover:bg-orange-50 transition-all"
+            >
+              About
+            </a>
+          </Link>
+
           <button
             onClick={() => scrollToSection("quote-calculator")}
             className="w-full text-left px-4 py-3 text-gray-800 font-medium rounded-lg hover:bg-orange-50 transition-all"
           >
             Get Quote
           </button>
-          <button
-            onClick={() => scrollToSection("contact")}
+          <Link href="/contact" legacyBehavior>
+            <a
+              onClick={() => setIsOpen(false)}
+              className="w-full text-left px-4 py-3 text-gray-800 font-medium rounded-lg hover:bg-orange-50 transition-all"
+            >
+              Contact
+            </a>
+          </Link>
+
+          <Link
+            href="/attendance"
             className="w-full text-left px-4 py-3 text-gray-800 font-medium rounded-lg hover:bg-orange-50 transition-all"
+            target="_blank"
           >
-            Contact
-          </button>
+            Attendance
+          </Link>
           <button
             onClick={() => scrollToSection("quote-calculator")}
             className="w-full px-4 py-3 bg-orange-600 text-white font-semibold rounded-lg hover:bg-orange-700 transition-colors"

@@ -1,6 +1,4 @@
-import Footer from "./components/footer/Footer";
 import Hero from "./components/hero/hero";
-import Navbar from "./components/navbar/Navbar";
 import GeneralInsurance from "./components/ourPartners/GeneralInsurance";
 import HealthInsurance from "./components/ourPartners/HealthInsurance";
 import LifeInsurance from "./components/ourPartners/LifeInsurance";
@@ -12,7 +10,6 @@ import WhyChooseUs from "./components/whyChooseUs/WhyChooseUs";
 const Home = () => {
   return (
     <div className="min-h-screen bg-background">
-      <Navbar />
       <main className="pt-16">
         <Hero />
         {/* <QuoteCalculator /> */}
@@ -25,7 +22,6 @@ const Home = () => {
         <OurCorporatePartners />
         {/* <Contact /> */}
       </main>
-      <Footer />
     </div>
   );
 };

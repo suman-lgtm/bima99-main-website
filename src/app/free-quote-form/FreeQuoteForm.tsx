@@ -242,7 +242,7 @@ const FreeQuoteForm = () => {
 
         <button
           type="submit"
-          className="w-full py-3 px-4 bg-teal-600 text-white rounded-lg font-semibold shadow-md hover:bg-teal-700 focus:ring-4 focus:ring-teal-500/50 transition duration-150"
+          className="w-full py-3 px-4 bg-orange-600 text-white rounded-lg font-semibold shadow-md hover:bg-teal-700 focus:ring-4 focus:ring-teal-500/50 transition duration-150"
         >
           Get My Free Quote
         </button>

@@ -1,16 +1,27 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import icon from "../../../../public/bima99-logo.jpg";
 
 const footerData = {
   services: [
-    "Auto Insurance",
-    "Home Insurance",
-    "Life Insurance",
-    "Health Insurance",
+    { label: "Auto Insurance", href: "/services/auto-insurance" },
+    { label: "Home Insurance", href: "/services/home-insurance" },
+    { label: "Life Insurance", href: "/services/life-insurance" },
+    { label: "Health Insurance", href: "/services/health-insurance" },
   ],
-  company: ["About Us", "Careers", "News", "Contact"],
-  support: ["Help Center", "Claims", "Privacy Policy", "Terms of Service"],
+  company: [
+    { label: "About Us", href: "/about" },
+    { label: "Careers", href: "/careers" },
+    { label: "News", href: "/news" },
+    { label: "Contact", href: "/contact" },
+  ],
+  support: [
+    { label: "Help Center", href: "/support/help-center" },
+    { label: "Claims", href: "/support/claims" },
+    { label: "Privacy Policy", href: "/privacy-policy" },
+    { label: "Terms of Service", href: "/terms-of-service" },
+  ],
 };
 
 const Footer = () => {
@@ -39,13 +50,13 @@ const Footer = () => {
             <h4 className="text-lg font-bold text-gray-900 mb-3">Services</h4>
             <ul className="space-y-2">
               {footerData.services.map((item) => (
-                <li key={item}>
-                  <a
-                    href="#"
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
                     className="text-gray-600 hover:text-orange-600 transition-colors"
                   >
-                    {item}
-                  </a>
+                    {item.label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -56,13 +67,13 @@ const Footer = () => {
             <h4 className="text-lg font-bold text-gray-900 mb-3">Company</h4>
             <ul className="space-y-2">
               {footerData.company.map((item) => (
-                <li key={item}>
-                  <a
-                    href="#"
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
                     className="text-gray-600 hover:text-orange-600 transition-colors"
                   >
-                    {item}
-                  </a>
+                    {item.label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -73,13 +84,13 @@ const Footer = () => {
             <h4 className="text-lg font-bold text-gray-900 mb-3">Support</h4>
             <ul className="space-y-2">
               {footerData.support.map((item) => (
-                <li key={item}>
-                  <a
-                    href="#"
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
                     className="text-gray-600 hover:text-orange-600 transition-colors"
                   >
-                    {item}
-                  </a>
+                    {item.label}
+                  </Link>
                 </li>
               ))}
             </ul>

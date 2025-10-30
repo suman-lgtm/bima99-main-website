@@ -42,9 +42,7 @@ const FreeQuoteForm = () => {
   // Correctly type the event for input, select, and textarea elements
   // We use the same type definitions that were already correctly specified in the earlier version.
   const handleChange = (
-    e: ChangeEvent<
-      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-    >
+    e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
     const { name, value, type } = e.target;
     const checked = (e.target as HTMLInputElement).checked; // Cast for checkbox handling
@@ -58,10 +56,12 @@ const FreeQuoteForm = () => {
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     console.log("Form Data Submitted:", formData);
-    
+
     // Replace alert() with a state-based message (as per best practice)
-    setSubmissionStatus("Quote request submitted successfully! We will contact you shortly.");
-    
+    setSubmissionStatus(
+      "Quote request submitted successfully! We will contact you shortly."
+    );
+
     // Optionally clear the form after submission
     setFormData({
       firstName: "",
@@ -74,13 +74,13 @@ const FreeQuoteForm = () => {
       additionalInfo: "",
       consent: false,
     });
-    
+
     // Clear the message after a few seconds
     setTimeout(() => setSubmissionStatus(null), 5000);
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 p-8">
+    <div className="min-h-screen bg-gray-100 p-8 mt-14">
       <form
         onSubmit={handleSubmit}
         className="max-w-2xl mx-auto p-6 bg-white rounded-xl shadow-2xl"
@@ -90,9 +90,9 @@ const FreeQuoteForm = () => {
         </h2>
 
         {submissionStatus && (
-            <div className="mb-4 p-4 text-center text-sm font-medium rounded-lg text-green-800 bg-green-50">
-                {submissionStatus}
-            </div>
+          <div className="mb-4 p-4 text-center text-sm font-medium rounded-lg text-green-800 bg-green-50">
+            {submissionStatus}
+          </div>
         )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
@@ -167,7 +167,9 @@ const FreeQuoteForm = () => {
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150 bg-white"
               required
             >
-              <option value="" disabled>Select Insurance Type</option>
+              <option value="" disabled>
+                Select Insurance Type
+              </option>
               <option value="auto">Auto Insurance</option>
               <option value="home">Home Insurance</option>
               <option value="life">Life Insurance</option>
@@ -239,7 +241,7 @@ const FreeQuoteForm = () => {
 
         <button
           type="submit"
-          className="w-full py-3 px-4 bg-teal-600 text-white rounded-lg font-semibold shadow-md hover:bg-teal-700 focus:ring-4 focus:ring-teal-500/50 transition duration-150"
+          className="w-full py-3 px-4 bg-orange-600 text-white rounded-lg font-semibold shadow-md hover:bg-teal-700 focus:ring-4 focus:ring-teal-500/50 transition duration-150"
         >
           Get My Free Quote
         </button>
